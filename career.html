@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	<title>김지훈 경력기술서 - 유니티 클라이언트 개발자</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="유니티 클라이언트 개발자 김지훈의 경력기술서">
+	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<!--
+		경력기술서 (A4). 회사별 담당 업무와 프로젝트 상세(개요·역할·사용 기술·주요 업무·성과).
+		이력서(resume.html)와 같은 디자인이며, 연락처는 이메일·전화만, 외부 링크는 넣지 않음.
+		PDF 생성: node tools/export-pdf.mjs --page=career.html
+	-->
+	<style>
+		:root {
+			--accent: #3e64ff;
+			--text: #191919;
+			--muted: #666;
+			--line: #e3e6ef;
+			--soft: #f5f7ff;
+		}
+
+		@page {
+			size: A4;
+			margin: 13mm 15mm 15mm;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			background: #eef0f4;
+		}
+
+		body {
+			margin: 0;
+			color: var(--text);
+			font-family: 'Poppins', 'IBM Plex Sans KR', Arial, sans-serif;
+			font-size: 9pt;
+			line-height: 1.5;
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+		}
+
+		/* 화면에서는 A4 용지처럼 보이게 */
+		.sheet {
+			max-width: 210mm;
+			margin: 24px auto;
+			padding: 14mm 15mm 16mm;
+			background: #fff;
+			box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+		}
+
+		strong {
+			font-weight: 700;
+		}
+
+		/* 머리말 */
+		.doc-head {
+			padding-bottom: 4mm;
+			border-bottom: 2px solid var(--accent);
+		}
+
+		.doc-head .doc-title {
+			margin: 0 0 1mm;
+			font-size: 10pt;
+			font-weight: 700;
+			letter-spacing: 2px;
+			color: var(--accent);
+		}
+
+		.doc-head h1 {
+			margin: 0;
+			font-size: 22pt;
+			font-weight: 800;
+			line-height: 1.2;
+		}
+
+		.doc-head h1 .role {
+			margin-left: 3mm;
+			font-size: 12pt;
+			font-weight: 600;
+			color: var(--accent);
+		}
+
+		.doc-head .contact {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1mm 5mm;
+			margin: 1.5mm 0 0;
+			font-size: 9pt;
+			color: var(--muted);
+		}
+
+		/* 회사 */
+		.company {
+			margin-top: 6mm;
+		}
+
+		.company-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 4mm;
+			padding-bottom: 1.5mm;
+			border-bottom: 1px solid var(--line);
+			break-after: avoid;
+		}
+
+		.company-head h2 {
+			margin: 0;
+			font-size: 14pt;
+			font-weight: 700;
+			color: var(--accent);
+		}
+
+		.company-head h2 .sub {
+			margin-left: 2mm;
+			font-size: 9.5pt;
+			font-weight: 500;
+			color: var(--muted);
+		}
+
+		.company-head .period {
+			flex: 0 0 auto;
+			font-weight: 600;
+			color: var(--muted);
+		}
+
+		.company-info {
+			display: grid;
+			grid-template-columns: 22mm 1fr;
+			gap: 0.8mm 4mm;
+			margin: 2.5mm 0 0;
+			break-after: avoid;
+		}
+
+		.company-info dt,
+		.project-info dt {
+			font-weight: 600;
+			color: var(--muted);
+			font-size: 8.5pt;
+			padding-top: 0.2mm;
+		}
+
+		.company-info dd,
+		.project-info dd {
+			margin: 0;
+		}
+
+		/* 프로젝트 */
+		.project {
+			margin-top: 4mm;
+			padding: 3.5mm 4mm 3mm;
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			break-inside: avoid;
+		}
+
+		.project-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 4mm;
+		}
+
+		.project-head h3 {
+			margin: 0;
+			font-size: 11pt;
+			font-weight: 700;
+		}
+
+		.project-head .period {
+			flex: 0 0 auto;
+			font-size: 8.5pt;
+			font-weight: 600;
+			color: var(--muted);
+		}
+
+		.project-info {
+			display: grid;
+			grid-template-columns: 18mm 1fr;
+			gap: 0.6mm 4mm;
+			margin: 2mm 0 0;
+			padding: 2mm 3mm;
+			background: var(--soft);
+			border-radius: 3px;
+		}
+
+		.project h4 {
+			margin: 2.5mm 0 0.8mm;
+			font-size: 9pt;
+			font-weight: 700;
+			color: var(--accent);
+		}
+
+		.project ul {
+			margin: 0;
+			padding-left: 4.5mm;
+		}
+
+		.project li {
+			margin-bottom: 0.6mm;
+		}
+
+		@media print {
+			html {
+				background: #fff;
+			}
+
+			.sheet {
+				max-width: none;
+				margin: 0;
+				padding: 0;
+				box-shadow: none;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.sheet {
+				margin: 0;
+				padding: 20px 16px;
+			}
+
+			.company-head,
+			.project-head {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.company-info,
+			.project-info {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<main class="sheet">
+		<header class="doc-head">
+			<p class="doc-title">경력기술서</p>
+			<h1>김지훈<span class="role">유니티 클라이언트 개발자</span></h1>
+			<p class="contact"><span>총 경력 2년 7개월</span><span>이메일 21qqq4@gmail.com</span><span>전화 010-6302-9812</span></p>
+		</header>
+
+		<!-- 111퍼센트 -->
+		<section class="company">
+			<div class="company-head">
+				<h2>111퍼센트<span class="sub">111 Percent</span></h2>
+				<span class="period">2026.04 – 2026.07 (4개월)</span>
+			</div>
+			<dl class="company-info">
+				<dt>부서 · 직급</dt>
+				<dd>협동 슈팅 개발 셀 · 사원 (Unity Client Developer)</dd>
+				<dt>담당 업무</dt>
+				<dd>출시 예정 프로젝트의 완성도를 높이기 위해 지원 인력으로 합류하여, 주요 기능 구현 및 전반적인 완성도 개선에 협력하며 프로젝트 출시를 지원</dd>
+			</dl>
+
+			<article class="project">
+				<div class="project-head">
+					<h3>펭샷 (PengShot)</h3>
+					<span class="period">2026.04 – 2026.07</span>
+				</div>
+				<dl class="project-info">
+					<dt>개요</dt>
+					<dd>3명의 플레이어가 함께 몰려오는 적을 막아내는 멀티플레이 협동 슈터</dd>
+					<dt>역할</dt>
+					<dd>인게임 연출 강화, 아웃게임 메타시스템 개발</dd>
+					<dt>사용 기술</dt>
+					<dd>Unity, C#, URP, Photon Quantum, Firebase, Google Sheets</dd>
+				</dl>
+				<h4>주요 업무</h4>
+				<ul>
+					<li><strong>ECS 환경의 인게임 연출 강화:</strong> 결정론적 멀티플레이 엔진 Photon Quantum의 ECS 시뮬레이션 위에서 인게임 연출 강화</li>
+					<li><strong>아웃게임 메타시스템:</strong> 미니게임·배틀패스 등 인게임 외 기능을 구현하고, Firebase로 유저 데이터 연동</li>
+					<li><strong>구글 시트 기반 데이터 관리:</strong> 게임 데이터와 로컬라이제이션 텍스트를 구글 시트에서 함께 관리</li>
+				</ul>
+			</article>
+		</section>
+
+		<!-- 슈퍼센트 -->
+		<section class="company">
+			<div class="company-head">
+				<h2>슈퍼센트<span class="sub">Supercent</span></h2>
+				<span class="period">2024.02 – 2026.04 (2년 3개월)</span>
+			</div>
+			<dl class="company-info">
+				<dt>부서 · 직급</dt>
+				<dd>광고개발 · 사원 (Unity Client Developer)</dd>
+				<dt>담당 업무</dt>
+				<dd>사내와 협력사 게임들의 마케팅을 위한 플레이어블 광고 개발 및 광고 영상 촬영용 프로젝트 개발. 2년간 100건 이상의 프로젝트를 개발하며, 빠른 주기로 런칭하고 시장 반응을 확인해 얻은 피드백을 다음 프로젝트에 반영</dd>
+			</dl>
+
+			<article class="project">
+				<div class="project-head">
+					<h3>Playable Ads 개발</h3>
+					<span class="period">2024 – 2026</span>
+				</div>
+				<dl class="project-info">
+					<dt>개요</dt>
+					<dd>광고 안에서 바로 플레이하는 웹 게임 형식의 플레이어블 광고</dd>
+					<dt>팀 구성</dt>
+					<dd>프로젝트마다 개발자 · 디자이너 · 기획자 각 1인</dd>
+					<dt>사용 기술</dt>
+					<dd>Unity, C#, Built-in RP, Unity PlayWorks, WebGL</dd>
+				</dl>
+				<h4>주요 성과</h4>
+				<ul>
+					<li>높은 CPI로 출시가 불투명했던 프로젝트에 플레이어블 광고를 도입해 <strong>CPI를 크게 낮추고 글로벌 런칭 결정</strong>에 기여</li>
+					<li>라이브 서비스 중인 게임의 마케팅에 투입되어 <strong>일주일 만에 신규 다운로드 10% 이상 상향</strong></li>
+				</ul>
+				<h4>주요 업무</h4>
+				<ul>
+					<li><strong>핵심 시스템 모듈화:</strong> 반복 구현하던 핵심 시스템을 MVC·상태·전략·명령 패턴으로 모듈 간 의존성을 줄인 재사용 패키지로 분리해, 신규 프로젝트 초기 세팅 시간과 기획 변경 시 영향 범위를 줄임</li>
+					<li><strong>성능 최적화:</strong> 그리드 기반 공간 분할로 충돌 검사 범위를 최소화하고, 오브젝트·파티클 풀링으로 연산량과 GC를 억제. 물리 엔진 대신 미리 베이크한 애니메이션으로 연산 부하 감소</li>
+					<li><strong>그래픽 최적화:</strong> AI를 활용해 원본 게임의 복잡한 셰이더를 분석하고 WebGL 호환 경량 셰이더로 변환</li>
+					<li><strong>빌드 용량 최적화:</strong> 컬러맵 텍스처로 다수의 텍스처를 하나의 팔레트로 통합하고 메시를 최적화, 불필요한 애니메이션 키프레임 제거 툴을 개발해 <strong>4MB 미만 빌드</strong> 달성</li>
+					<li><strong>연출 · 로직 모듈 배포:</strong> 성과가 검증된 연출과 로직을 독립 모듈로 재설계하고, 사용 가이드와 함께 팀 내 패키지로 배포</li>
+				</ul>
+			</article>
+
+			<article class="project">
+				<div class="project-head">
+					<h3>Creative Ads 개발</h3>
+					<span class="period">2024 – 2026</span>
+				</div>
+				<dl class="project-info">
+					<dt>개요</dt>
+					<dd>게임 메커니즘을 짧은 영상으로 담은 마케팅용 영상 광고의 촬영용 프로젝트</dd>
+					<dt>사용 기술</dt>
+					<dd>Unity, C#, URP, HDRP</dd>
+				</dl>
+				<h4>주요 성과</h4>
+				<ul>
+					<li>비개발자(마케터·아티스트) 전용 연출 도구를 개발·배포해 <strong>영상 제작 주기 단축</strong></li>
+				</ul>
+				<h4>주요 업무</h4>
+				<ul>
+					<li><strong>카메라 연출 시스템:</strong> 다양한 연출 구도를 프리셋화하고 즉시 전환할 수 있는 모듈형 카메라 제어 시스템 설계</li>
+					<li><strong>그래픽 파이프라인:</strong> 프로젝트 컨셉에 맞춰 URP/HDRP를 선택적으로 운용하고 포스트 프로세싱 환경 설정</li>
+					<li><strong>워크플로우 가속화:</strong> 연출 기능을 모듈화해 신규 프로젝트 투입 즉시 촬영 가능한 프리셋 시스템을 구축하고, 비개발자가 연출 파라미터를 직접 조정하는 커스텀 에디터 제작</li>
+				</ul>
+			</article>
+
+			<article class="project">
+				<div class="project-head">
+					<h3>하이브리드 퍼즐 프로토타입 개발</h3>
+					<span class="period">2026.02 – 2026.04</span>
+				</div>
+				<dl class="project-info">
+					<dt>개요</dt>
+					<dd>신규 하이브리드 퍼즐 프로젝트의 프로토타입 3종 (Wool Loop, Bus Match, Food Loop), 개발 기간 6주</dd>
+					<dt>역할</dt>
+					<dd>플레이어블 광고 개발로 검증된 개발 속도와 연출 역량을 바탕으로 프로토타입 개발 담당</dd>
+					<dt>사용 기술</dt>
+					<dd>Unity, C#, Built-in RP</dd>
+				</dl>
+				<h4>주요 업무</h4>
+				<ul>
+					<li><strong>코어 루프 · 테마 분리 설계:</strong> 공통 퍼즐 코어 루프와 테마·세부 룰을 분리해, 테마와 룰 교체만으로 신규 프로토타입을 파생할 수 있는 확장 가능한 구조 설계</li>
+					<li><strong>모듈화를 통한 유지보수성 확보:</strong> 잦은 기획 변경에 대응하도록 기능을 모듈 단위로 분리하고 결합도를 낮춰 변경 영향 범위를 최소화</li>
+					<li><strong>테마별 연출 구현:</strong> 털실·버스·음식 등 테마가 바뀔 때마다 오브젝트 특성에 맞는 전용 연출 구현</li>
+				</ul>
+			</article>
+
+			<article class="project">
+				<div class="project-head">
+					<h3>Truck Smasher</h3>
+					<span class="period">2025.02 – 2025.03</span>
+				</div>
+				<dl class="project-info">
+					<dt>개요</dt>
+					<dd>사내 공모전 출품작. 기획부터 개발, Google Play 출시까지 3주 내 완료</dd>
+					<dt>팀 구성</dt>
+					<dd>개발자 · 디자이너 · 기획자 3인</dd>
+					<dt>사용 기술</dt>
+					<dd>Unity, C#, Built-in RP</dd>
+				</dl>
+				<h4>주요 업무</h4>
+				<ul>
+					<li><strong>핵심 루프 구현:</strong> 짧은 기간 안에 스테이지, 보스전, 플레이어 스탯 시스템 등 핵심 루프 전반 구현</li>
+					<li><strong>커스텀 핸들링:</strong> 휠 콜라이더 대신 스크립트 기반 이동 로직으로 연산 부하를 줄이고 조작감 확보</li>
+					<li><strong>데이터 설계:</strong> 스테이지와 보스 구성을 모듈화된 데이터 구조로 관리해 개발 속도 향상</li>
+					<li><strong>동적 카메라 · 스케일링:</strong> 성장에 따라 카메라 뷰와 물리 범위를 보간해 일관된 플레이 경험 제공</li>
+				</ul>
+			</article>
+		</section>
+	</main>
+</body>
+
+</html>

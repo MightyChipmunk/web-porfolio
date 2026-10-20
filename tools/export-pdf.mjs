@@ -2,6 +2,7 @@
 //
 //   node tools/export-pdf.mjs                      → 포트폴리오 (index.html, css/print.css)
 //   node tools/export-pdf.mjs --page=resume.html   → 이력서
+//   node tools/export-pdf.mjs --page=career.html   → 경력기술서
 //   node tools/export-pdf.mjs --out=경로.pdf        → 출력 경로 지정 (기존처럼 첫 번째 인자로 줘도 됨)
 //
 // 설치 필요 없음 (Node 22+ 내장 WebSocket 사용). Chrome 또는 Edge가 필요하며,
@@ -20,7 +21,7 @@ const SITE = 'https://mightychipmunk.github.io/web-porfolio/';
 const args = process.argv.slice(2);
 const option = name => args.find(arg => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const PAGE = option('page') ?? 'index.html';
-const DEFAULT_NAMES = { 'index.html': '김지훈_포트폴리오.pdf', 'resume.html': '김지훈_이력서.pdf' };
+const DEFAULT_NAMES = { 'index.html': '김지훈_포트폴리오.pdf', 'resume.html': '김지훈_이력서.pdf', 'career.html': '김지훈_경력기술서.pdf' };
 const OUTPUT = resolve(option('out') ?? args.find(arg => !arg.startsWith('--'))
 	?? join(ROOT, 'dist', DEFAULT_NAMES[PAGE] ?? PAGE.replace(/\.html$/, '.pdf')));
 
@@ -143,8 +144,8 @@ const PREPARE = `(async () => {
 	return images.filter(img => img.getAttribute('src') && !img.naturalWidth).map(img => img.src);
 })()`;
 
-// 이력서에는 외부 링크를 넣지 않으므로 사이트 주소도 빼고 이름만
-const FOOTER_LABEL = PAGE === 'resume.html'
+// 이력서·경력기술서에는 외부 링크를 넣지 않으므로 사이트 주소도 빼고 이름만
+const FOOTER_LABEL = PAGE !== 'index.html'
 	? '김지훈 · 유니티 클라이언트 개발자'
 	: `김지훈 · 유니티 클라이언트 개발자 · ${SITE.replace('https://', '').replace(/\/$/, '')}`;
 const FOOTER = `<div style="width:100%; padding:0 14mm; font-size:7.5px; color:#888; display:flex; justify-content:space-between; font-family:sans-serif;">
