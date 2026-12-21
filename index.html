@@ -194,145 +194,99 @@
 			}
 		}
 
-		/* 스팀 스토어식 미디어 뷰어: 큰 화면 + 좌우 스크롤 썸네일 */
-		.steam-media {
-			max-width: 760px;
-			outline: none;
+		/* 플레이어블 음소거 버튼 아이콘 */
+		#gameMuteBtn svg {
+			display: block;
+			flex: none;
+			width: 26px;
+			height: 26px;
+			color: #191919;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
-		.steam-media-main {
-			position: relative;
-			aspect-ratio: 16 / 9;
-			background: #000;
-			border-radius: 12px;
-			overflow: hidden;
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		}
-		.steam-media-video,
-		.steam-media-image {
-			position: absolute;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			object-fit: contain;
-		}
-		.steam-media-image {
-			cursor: zoom-in;
-		}
-		.steam-media-video[hidden],
-		.steam-media-image[hidden] {
+		#gameMuteBtn .sound-on,
+		#gameMuteBtn.is-on .sound-off {
 			display: none;
 		}
-		.steam-media-nav {
-			position: absolute;
-			top: 50%;
-			transform: translateY(-50%);
-			width: 40px;
-			height: 40px;
-			border: none;
-			border-radius: 50%;
-			background: rgba(0, 0, 0, 0.5);
-			color: #fff;
-			font-size: 22px;
-			line-height: 40px;
-			cursor: pointer;
-			opacity: 0.8;
-			transition: opacity 0.2s ease, background 0.2s ease;
+		#gameMuteBtn.is-on .sound-on {
+			display: inline;
 		}
-		.steam-media-nav.prev { left: 12px; }
-		.steam-media-nav.next { right: 12px; }
-		.steam-media-main:hover .steam-media-nav,
-		.steam-media:focus-within .steam-media-nav {
-			opacity: 1;
+		/* 플레이어블 뷰어: 좁은 화면에서 음소거 버튼이 "1 / 6" 표시에 가리지 않도록 버튼 줄을 왼쪽으로 */
+		@media (max-width: 768px) {
+			#playables-section .game-nav-controls {
+				gap: 14px;
+				margin-right: 64px;
+			}
 		}
-		.steam-media-nav:hover {
-			background: rgba(62, 100, 255, 0.85);
+
+		/* 1인 개발 게임: 게임마다 카드 한 장 (왼쪽 트레일러, 오른쪽 소개) */
+		.solo-list {
+			max-width: 760px;
+			margin-top: 20px;
 		}
-		/* 동영상 재생 중에는 컨트롤 바와 겹치지 않도록 화살표를 위로 */
-		.steam-media.is-video .steam-media-nav {
-			top: 40%;
+		.solo-card {
+			display: grid;
+			grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+			gap: 0 20px;
+			align-items: center;
+			margin-bottom: 14px;
+			padding: 14px;
+			border: 1px solid #e6e9f5;
+			border-radius: 12px;
+			scroll-margin-top: 90px;
 		}
-		.steam-media-strip {
-			display: flex;
-			gap: 8px;
-			margin-top: 10px;
-			padding-bottom: 8px;
-			overflow-x: auto;
-			scroll-behavior: smooth;
-			scroll-snap-type: x proximity;
-			scrollbar-width: thin;
-		}
-		.steam-media-thumb {
-			position: relative;
-			flex: 0 0 calc((100% - 32px) / 5);
-			aspect-ratio: 16 / 9;
-			padding: 0;
-			border: 2px solid transparent;
-			border-radius: 6px;
-			overflow: hidden;
-			background: #000;
-			cursor: pointer;
-			opacity: 0.6;
-			scroll-snap-align: start;
-			transition: opacity 0.2s ease, border-color 0.2s ease;
-		}
-		.steam-media-thumb:hover {
-			opacity: 0.9;
-		}
-		.steam-media-thumb.active {
-			opacity: 1;
-			border-color: #3e64ff;
-		}
-		.steam-media-thumb img {
+		.solo-media video {
 			display: block;
 			width: 100%;
-			height: 100%;
-			object-fit: cover;
+			aspect-ratio: 16 / 9;
+			border-radius: 8px;
+			background: #000;
 		}
-		.steam-media-thumb .ion-ios-play {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			width: 32px;
-			height: 32px;
-			padding-left: 3px;
+		.resume-wrap .text .solo-info h3 {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin: 0 0 6px;
+			font-size: 18px;
+			font-weight: 700;
+			color: #191919;
+		}
+		.solo-info h3 img {
+			width: 28px;
+			height: 28px;
+			object-fit: contain;
+		}
+		.solo-info h3 img.round {
 			border-radius: 50%;
-			background: rgba(0, 0, 0, 0.55);
-			font-size: 20px;
-			line-height: 32px;
-			text-align: center;
 		}
-		/* 트레일러 중앙의 큰 재생 버튼 (재생 시작 후 숨김) */
-		.steam-media-play {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			width: 72px;
-			height: 72px;
-			padding-left: 6px;
-			border: 2px solid #fff;
-			border-radius: 50%;
-			background: rgba(0, 0, 0, 0.45);
-			font-size: 40px;
-			line-height: 68px;
-			cursor: pointer;
-			transition: background 0.2s ease, transform 0.2s ease;
+		.solo-info p {
+			margin: 0 0 6px;
+			font-size: 14px;
+			line-height: 1.6;
+			color: #191919;
 		}
-		.steam-media-play:hover {
-			background: rgba(62, 100, 255, 0.85);
-			transform: translate(-50%, -50%) scale(1.06);
+		.solo-info .solo-meta {
+			font-size: 13px;
+			color: #666;
 		}
-		.steam-media-play[hidden] {
-			display: none;
+		.solo-info .solo-links {
+			margin: 0;
+			font-weight: 600;
 		}
-		/* .resume-wrap .text span 의 검정 글자색을 덮어써서 재생·화살표 아이콘을 흰색으로 */
-		.resume-wrap .text .steam-media span {
-			color: #fff;
+		.solo-info .solo-links a {
+			margin-right: 14px;
+			color: #3e64ff;
 		}
 		@media (max-width: 575.98px) {
-			.steam-media-thumb { flex-basis: calc((100% - 16px) / 3); }
+			.solo-card {
+				grid-template-columns: 1fr;
+				gap: 12px;
+			}
 		}
+
 		/* 좌측 목차: 프로젝트 세부 항목 */
 		/* 프로젝트 영역을 볼 때만 펼쳐짐 (.expanded) */
 		#navi .navi-sub {
@@ -451,72 +405,6 @@
 		}
 		.resume-wrap .text a.detail-link-btn:hover i {
 			transform: translateX(3px);
-		}
-
-		/* 1인 개발 파이프라인 다이어그램 (모바일에서는 세로로 쌓임) */
-		.pipeline-flow {
-			display: flex;
-			align-items: stretch;
-			max-width: 760px;
-		}
-		.pipeline-step {
-			flex: 1;
-			padding: 14px 16px;
-			border: 1px solid #dfe5ff;
-			border-radius: 12px;
-			background: #f6f8ff;
-		}
-		.pipeline-step .step-head {
-			font-size: 16px;
-			font-weight: 700;
-			color: #191919;
-		}
-		.pipeline-step .step-no {
-			display: inline-block;
-			width: 24px;
-			height: 24px;
-			margin-right: 6px;
-			border-radius: 50%;
-			background: #3e64ff;
-			color: #fff;
-			font-size: 13px;
-			line-height: 24px;
-			text-align: center;
-		}
-		.pipeline-step .step-tool {
-			margin-top: 6px;
-			color: #3e64ff;
-			font-size: 14px;
-			font-weight: 700;
-		}
-		.resume-wrap .text .pipeline-step .step-items {
-			margin: 8px 0 0;
-			padding-left: 0;
-			list-style: none;
-		}
-		.resume-wrap .text .pipeline-step .step-items li {
-			margin-bottom: 2px;
-			font-size: 13px;
-			line-height: 1.5;
-		}
-		.pipeline-arrow {
-			display: flex;
-			align-items: center;
-			padding: 0 8px;
-			color: #3e64ff;
-			font-size: 22px;
-		}
-		@media (max-width: 767.98px) {
-			.pipeline-flow {
-				flex-direction: column;
-			}
-			.pipeline-arrow {
-				justify-content: center;
-				padding: 2px 0;
-			}
-			.pipeline-arrow i {
-				transform: rotate(90deg);
-			}
 		}
 
 		/* 연혁 아이콘: 회사/프로젝트 로고 (없으면 빈 칸으로 정렬만 유지) */
@@ -649,14 +537,11 @@
 							<li><a href="#page-2">Experience</a></li>
 							<li><a href="#page-3">Projects</a>
 								<ul class="navi-sub">
-									<li><a href="#vending-section">TaskBar VendingMachine</a></li>
-									<li><a href="#pipeline-section">Steam 1인 개발 파이프라인</a></li>
-									<li><a href="#pindemonium-section">PINDEMONIUM</a></li>
+									<li><a href="#solo-section">1인 개발 게임</a></li>
 									<li><a href="#pengshot-section">펭샷</a></li>
 									<li><a href="#puzzle-section">하이브리드 퍼즐</a></li>
 									<li><a href="#playables-section">Playable Ads</a></li>
 									<li><a href="#creatives-section">Creative Ads</a></li>
-									<li><a href="#trucksmasher-section">Truck Smasher</a></li>
 								</ul>
 							</li>
 						</ul>
@@ -732,202 +617,78 @@
 					<div id="page-3" class="page three">
 						<h2 id="projects-section" class="heading">Projects</h2>
 
-						<!-- TaskBar VendingMachine Project -->
-						<div id="vending-section" class="resume-wrap d-flex ftco-animate">
-							<div class="icon logo plain"><img src="Steam/TaskBarVendingMachine/icon.png" alt=""></div>
-							<div class="text pl-3">
-								<span class="date">2026.09 - 2026.10</span>
-								<h2>TaskBar VendingMachine <a href="https://store.steampowered.com/app/5375180/TaskBar_VendingMachine/" target="_blank" rel="noopener" class="ml-2" style="font-size: 0.7em; color: #3e64ff; vertical-align: middle;">Steam <i class="icon-external-link"></i></a></h2>
-								<span class="project-subtitle">1인 개발 (개발 기간 4주) | 작업 표시줄 방치형 경영 게임 | Steam 출시 (2026.10)</span>
-
-								<div class="mb-3">
-									<span class="tech-badge">Unity</span>
-									<span class="tech-badge">C#</span>
-									<span class="tech-badge">Steam</span>
-								</div>
-
-								<div class="steam-media mt-4" tabindex="0">
-									<div class="steam-media-main">
-										<video class="steam-media-video" controls muted playsinline preload="none" poster="Steam/TaskBarVendingMachine/trailer-poster.webp">
-											<source src="Steam/TaskBarVendingMachine/trailer.mp4" type="video/mp4">
-										</video>
-										<img class="steam-media-image" alt="" hidden>
-										<button type="button" class="steam-media-nav prev" aria-label="이전"><span class="ion-ios-arrow-back"></span></button>
-										<button type="button" class="steam-media-nav next" aria-label="다음"><span class="ion-ios-arrow-forward"></span></button>
-									</div>
-									<div class="steam-media-strip">
-										<button type="button" class="steam-media-thumb is-video active" data-type="video" aria-label="트레일러"><img src="Steam/TaskBarVendingMachine/trailer-poster.webp" alt=""><span class="ion-ios-play"></span></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/desktop.webp" aria-label="바탕화면 위 작업 표시줄 자판기"><img src="Steam/TaskBarVendingMachine/desktop.webp" alt="작업 표시줄 위 자판기 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/sale.webp" aria-label="손님 판매"><img src="Steam/TaskBarVendingMachine/sale.webp" alt="손님 판매 장면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/slots.webp" aria-label="칸별 재고·가격 관리"><img src="Steam/TaskBarVendingMachine/slots.webp" alt="칸별 재고 및 가격 관리 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/news.webp" aria-label="일간 신문"><img src="Steam/TaskBarVendingMachine/news.webp" alt="일간 신문 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/skin.webp" aria-label="자판기 스킨"><img src="Steam/TaskBarVendingMachine/skin.webp" alt="자판기 스킨 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/TaskBarVendingMachine/codex.webp" aria-label="손님 도감"><img src="Steam/TaskBarVendingMachine/codex.webp" alt="손님 도감 화면" loading="lazy"></button>
-									</div>
-								</div>
-
-								<ul class="mt-4">
-									<li>윈도우 <strong>작업 표시줄 위에 상주하는 도트 자판기</strong>를 운영하는 방치형 게임으로, 작업이나 웹서핑을 하는 동안에도 손님이 찾아와 음료를 사 갑니다.</li>
-									<li>기획부터 개발, Steam 스토어 등록까지 <strong>1인으로 진행</strong>했습니다.</li>
-								</ul>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">GAME FEATURES</span>
-									<ul>
-										<li><strong>데스크톱 상주형 구조:</strong> 작업 표시줄 위에 떠 있는 게임 창과 투명 모드로 작업을 방해하지 않는 플레이</li>
-										<li><strong>실시간 운영:</strong> 실제 시계에 맞춰 손님이 방문하고, 재고·유통기한·가격 관리와 업그레이드</li>
-										<li><strong>일간 신문:</strong> 폭염·설탕세 등 다음 유행을 예고하는 이벤트</li>
-										<li><strong>수집 & 꾸미기:</strong> 단골손님 도감, 자판기 스킨·배경 꾸미기</li>
-									</ul>
-								</div>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
-									<ul>
-										<li><strong>작업 표시줄 위 투명 창:</strong> Win32 API로 <strong>항상 위에 뜨는 투명 창</strong> 구현</li>
-										<li><strong>셸 API 프리즈 해결:</strong> Explorer 동기 IPC로 인한 메인 스레드 프리즈를 <strong>워커 스레드 폴링 + 최신값 공유</strong> 방식으로 해결</li>
-										<li><strong>Unity와 분리한 시뮬레이션:</strong> 게임 규칙을 <strong>순수 C#</strong>으로 분리해 <strong>단위 테스트 160개</strong>로 검증</li>
-										<li><strong>비정수 배율 픽셀 아트:</strong> 한 단계 위 정수 배율로 그린 뒤 축소해 <strong>1.5배·2.2배에서도 선명한 도트</strong></li>
-									</ul>
-								</div>
-							</div>
-						</div>
-
-						<!-- Steam 1인 개발 파이프라인 Project -->
-						<div id="pipeline-section" class="resume-wrap d-flex ftco-animate">
+						<!-- 1인 개발 게임: 새 게임은 .solo-card 하나와 solo-detail.html 항목 하나를 추가 -->
+						<div id="solo-section" class="resume-wrap d-flex ftco-animate">
 							<div class="icon logo round"><img src="images/logos/steam.svg" alt=""></div>
 							<div class="text pl-3">
-								<span class="date">2026.09</span>
-								<h2>Steam 1인 개발 파이프라인</h2>
-								<span class="project-subtitle">1인 개발 | PINDEMONIUM 개발 이후 구축</span>
+								<span class="date">2026.08 - 현재</span>
+								<h2>1인 개발 게임</h2>
+								<span class="project-subtitle">Steam 출시 2종 (평가 긍정적) | 개발 중 1종</span>
 
 								<div class="mb-3">
 									<span class="tech-badge">Unity</span>
 									<span class="tech-badge">C#</span>
+									<span class="tech-badge">URP</span>
 									<span class="tech-badge">UniTask</span>
-									<span class="tech-badge">Git Submodule</span>
-									<span class="tech-badge">Claude</span>
-									<span class="tech-badge">MCP</span>
-								</div>
-
-								<!-- 파이프라인 다이어그램: 개발 → 에셋 제작 → 배포 -->
-								<div class="pipeline-flow mt-4" role="img" aria-label="개발(보일러플레이트 서브모듈), 에셋 제작(Higgsfield, ElevenLabs), 배포(Claude 스킬)로 이어지는 Steam 1인 개발 파이프라인">
-									<div class="pipeline-step">
-										<div class="step-head"><b class="step-no">1</b> 개발</div>
-										<div class="step-tool">보일러플레이트 서브모듈</div>
-										<ul class="step-items">
-											<li>세이브 · UI · 오브젝트 풀</li>
-											<li>오디오 · Steam 연동</li>
-										</ul>
-									</div>
-									<div class="pipeline-arrow" aria-hidden="true"><i class="ion-ios-arrow-forward"></i></div>
-									<div class="pipeline-step">
-										<div class="step-head"><b class="step-no">2</b> 에셋 제작</div>
-										<div class="step-tool">AI · MCP</div>
-										<ul class="step-items">
-											<li>Higgsfield: 스프라이트</li>
-											<li>ElevenLabs: BGM · SFX</li>
-										</ul>
-									</div>
-									<div class="pipeline-arrow" aria-hidden="true"><i class="ion-ios-arrow-forward"></i></div>
-									<div class="pipeline-step">
-										<div class="step-head"><b class="step-no">3</b> 배포</div>
-										<div class="step-tool">Claude 스킬</div>
-										<ul class="step-items">
-											<li>스팀 페이지 에셋 생성</li>
-											<li>스팀 빌드 업로드</li>
-										</ul>
-									</div>
-								</div>
-
-								<ul class="mt-4">
-									<li>스팀 게임을 혼자서 빠르게 출시하기 위해 <strong>개발 → 에셋 제작 → 배포</strong> 전 과정을 보일러플레이트 서브모듈과 AI 자동화로 묶은 파이프라인입니다.</li>
-									<li><strong>결과:</strong> 기존 <strong>7주</strong>가 걸리던 개발을 다음 프로젝트에서 <strong>4주</strong>로 단축</li>
-								</ul>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">① 개발 · 보일러플레이트 서브모듈</span>
-									<ul>
-										<li><strong>서브모듈 분리:</strong> 이전 프로젝트의 공통 코드를 <strong>git 서브모듈</strong>로 분리해 게임마다 재사용</li>
-										<li><strong>공통 런타임:</strong> UI 매니저·씬 전환·오디오·로컬라이제이션, 해상도·볼륨·키 바인딩 설정</li>
-										<li><strong>세이브 · Steam:</strong> Steam Cloud와 로컬 이중 저장 세이브, Steam 도전과제 연동</li>
-										<li><strong>에디터 도구:</strong> 릴리스·개발 빌드 메뉴, 트레일러 녹화, 로컬라이제이션·오디오 데이터 에디터</li>
-									</ul>
-								</div>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">② 에셋 제작 · AI</span>
-									<ul>
-										<li><strong>스프라이트:</strong> <strong>Higgsfield MCP</strong>로 게임 스프라이트 생성</li>
-										<li><strong>사운드:</strong> <strong>ElevenLabs MCP</strong>로 BGM과 SFX 생성</li>
-									</ul>
-								</div>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">③ 배포 · 자동화</span>
-									<ul>
-										<li><strong>Claude 스킬 자동화:</strong> 스팀 페이지에 필요한 에셋 생성과 <strong>스팀 빌드 업로드</strong>를 스킬로 분리해 자동화</li>
-									</ul>
-								</div>
-							</div>
-						</div>
-
-						<!-- Pindemonium Project -->
-						<div id="pindemonium-section" class="resume-wrap d-flex ftco-animate">
-							<div class="icon logo round"><img src="Steam/Pindemonium/icon.png" alt=""></div>
-							<div class="text pl-3">
-								<span class="date">2026.08 - 2026.09</span>
-								<h2>PINDEMONIUM <a href="https://store.steampowered.com/app/5343970/PINDEMONIUM/" target="_blank" rel="noopener" class="ml-2" style="font-size: 0.7em; color: #3e64ff; vertical-align: middle;">Steam <i class="icon-external-link"></i></a></h2>
-								<span class="project-subtitle">1인 개발 (개발 기간 7주) | 로그라이크 핀볼 덱빌더 | Steam 출시 (2026.10)</span>
-
-								<div class="mb-3">
-									<span class="tech-badge">Unity</span>
-									<span class="tech-badge">C#</span>
+									<span class="tech-badge">Blender</span>
 									<span class="tech-badge">Steam</span>
 								</div>
 
-								<div class="steam-media mt-4" tabindex="0">
-									<div class="steam-media-main">
-										<video class="steam-media-video" controls muted playsinline preload="none" poster="Steam/Pindemonium/trailer-poster.webp">
-											<source src="Steam/Pindemonium/trailer.mp4" type="video/mp4">
-										</video>
-										<img class="steam-media-image" alt="" hidden>
-										<button type="button" class="steam-media-nav prev" aria-label="이전"><span class="ion-ios-arrow-back"></span></button>
-										<button type="button" class="steam-media-nav next" aria-label="다음"><span class="ion-ios-arrow-forward"></span></button>
-									</div>
-									<div class="steam-media-strip">
-										<button type="button" class="steam-media-thumb is-video active" data-type="video" aria-label="트레일러"><img src="Steam/Pindemonium/trailer-poster.webp" alt=""><span class="ion-ios-play"></span></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/gameplay_early.webp" aria-label="게임 플레이"><img src="Steam/Pindemonium/gameplay_early.webp" alt="핀데모니엄 게임 플레이 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/shop_megapack.webp" aria-label="상점 - 메가 랜덤 팩"><img src="Steam/Pindemonium/shop_megapack.webp" alt="핀데모니엄 상점 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/flipper_select.webp" aria-label="플리퍼 선택"><img src="Steam/Pindemonium/flipper_select.webp" alt="핀데모니엄 플리퍼 선택 화면" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/passive_frost.webp" aria-label="패시브 연출 - 결빙"><img src="Steam/Pindemonium/passive_frost.webp" alt="핀데모니엄 결빙 패시브 연출" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/passive_chain.webp" aria-label="패시브 연출 - 연쇄 빔"><img src="Steam/Pindemonium/passive_chain.webp" alt="핀데모니엄 연쇄 빔 패시브 연출" loading="lazy"></button>
-										<button type="button" class="steam-media-thumb" data-type="image" data-src="Steam/Pindemonium/passive_fire.webp" aria-label="패시브 연출 - 용암화"><img src="Steam/Pindemonium/passive_fire.webp" alt="핀데모니엄 용암화 패시브 연출" loading="lazy"></button>
-									</div>
-								</div>
-
 								<ul class="mt-4">
-									<li>공이 모두 떨어지기 전에 스테이지별 목표 점수를 달성하고, 스테이지 사이 상점에서 패시브와 업그레이드를 모아 빌드를 완성하는 <strong>로그라이크 핀볼 덱빌더</strong>입니다.</li>
-									<li>기획부터 개발, 아트 리소스 정리, Steam 스토어 등록까지 <strong>1인으로 진행</strong>했습니다.</li>
+									<li>기획부터 개발, Steam 스토어 등록까지 <strong>1인으로 진행</strong>하며, 출시한 2종 모두 Steam 사용자 평가가 <strong>긍정적</strong>입니다. (2026.12 기준)</li>
+									<li>세이브·UI·Steam Cloud 등 공통 코드를 <strong>git 서브모듈</strong>로 분리해 세 게임에서 재사용하고, 출시작에는 도전과제를 연동했습니다.</li>
 								</ul>
 
-								<div class="mt-3">
-									<span class="tech-stack-title">GAME FEATURES</span>
-									<ul>
-										<li><strong>레퍼런스:</strong> 발라트로의 로그라이크 덱빌딩 구조를 핀볼에 접목</li>
-										<li><strong>스테이지 & 상점:</strong> 스테이지 사이 상점에서 맵 요소와 공을 강화</li>
-										<li><strong>콤보 시스템:</strong> 연속 타격으로 쌓이는 콤보 배율, 오래 맞히지 못하면 초기화</li>
-										<li><strong>퍼펙트 패리:</strong> 타 게임의 퍼펙트 패리 개념을 차용해, 공이 정확한 타이밍에 플리퍼에 맞으면 추가 연출과 위력 강화</li>
-									</ul>
+								<div class="solo-list">
+									<article id="pindemonium-section" class="solo-card">
+										<div class="solo-media">
+											<video controls muted playsinline preload="none" poster="Steam/Pindemonium/trailer-poster.webp" aria-label="PINDEMONIUM 트레일러">
+												<source src="Steam/Pindemonium/trailer.mp4" type="video/mp4">
+											</video>
+											<img class="print-only" src="Steam/Pindemonium/trailer-poster.webp" alt="PINDEMONIUM">
+										</div>
+										<div class="solo-info">
+											<h3><img src="Steam/Pindemonium/icon.png" alt="" class="round">PINDEMONIUM</h3>
+											<p class="solo-meta">로그라이크 핀볼 덱빌더<br>개발 7주 · Steam 출시 (2026.10) · 평가 긍정적</p>
+											<p class="solo-desc">상점에서 패시브와 업그레이드를 모아 나만의 빌드를 완성하고 목표 점수를 넘기는 핀볼 게임</p>
+											<p class="solo-links"><a href="https://store.steampowered.com/app/5343970/PINDEMONIUM/" target="_blank" rel="noopener" class="solo-steam">Steam <i class="icon-external-link"></i></a><a href="solo-detail.html#pindemonium" target="_blank" rel="noopener">자세히 <i class="ion-ios-arrow-forward"></i></a></p>
+										</div>
+										<div class="print-only solo-shots"><img src="Steam/Pindemonium/gameplay_early.webp" alt="" loading="lazy"><img src="Steam/Pindemonium/shop_megapack.webp" alt="" loading="lazy"><img src="Steam/Pindemonium/passive_fire.webp" alt="" loading="lazy"></div>
+									</article>
+									<article id="vending-section" class="solo-card">
+										<div class="solo-media">
+											<video controls muted playsinline preload="none" poster="Steam/TaskBarVendingMachine/trailer-poster.webp" aria-label="TaskBar VendingMachine 트레일러">
+												<source src="Steam/TaskBarVendingMachine/trailer.mp4" type="video/mp4">
+											</video>
+											<img class="print-only" src="Steam/TaskBarVendingMachine/trailer-poster.webp" alt="TaskBar VendingMachine">
+										</div>
+										<div class="solo-info">
+											<h3><img src="Steam/TaskBarVendingMachine/icon.png" alt="" class="plain">TaskBar VendingMachine</h3>
+											<p class="solo-meta">작업 표시줄 방치형 경영 게임<br>개발 4주 · Steam 출시 (2026.10) · 평가 긍정적</p>
+											<p class="solo-desc">윈도우 작업 표시줄 위에 상주하는 도트 자판기를 운영하는 게임</p>
+											<p class="solo-links"><a href="https://store.steampowered.com/app/5375180/TaskBar_VendingMachine/" target="_blank" rel="noopener" class="solo-steam">Steam <i class="icon-external-link"></i></a><a href="solo-detail.html#vending" target="_blank" rel="noopener">자세히 <i class="ion-ios-arrow-forward"></i></a></p>
+										</div>
+										<div class="print-only solo-shots"><img src="Steam/TaskBarVendingMachine/slots.webp" alt="" loading="lazy"><img src="Steam/TaskBarVendingMachine/news.webp" alt="" loading="lazy"><img src="Steam/TaskBarVendingMachine/skin.webp" alt="" loading="lazy"></div>
+									</article>
+									<article id="haulandrun-section" class="solo-card">
+										<div class="solo-media">
+											<video controls muted playsinline preload="none" poster="Steam/HaulAndRun/trailer-poster.webp" aria-label="HAUL AND RUN 트레일러">
+												<source src="Steam/HaulAndRun/trailer.mp4" type="video/mp4">
+											</video>
+											<img class="print-only" src="Steam/HaulAndRun/trailer-poster.webp" alt="HAUL AND RUN">
+										</div>
+										<div class="solo-info">
+											<h3><img src="Steam/HaulAndRun/icon.png" alt="" class="round">HAUL AND RUN</h3>
+											<p class="solo-meta">3D 차량 전투 익스트랙션<br>개발 중 · Steam 출시 예정 (2027 Q2)</p>
+											<p class="solo-desc">무장 트럭을 개조해 출격하고, 짐칸에 전리품을 싣고 탈출하는 게임</p>
+											<p class="solo-links"><a href="https://store.steampowered.com/app/5835930/HAUL_AND_RUN/" target="_blank" rel="noopener" class="solo-steam">Steam <i class="icon-external-link"></i></a><a href="solo-detail.html#haulandrun" target="_blank" rel="noopener">자세히 <i class="ion-ios-arrow-forward"></i></a></p>
+										</div>
+										<div class="print-only solo-shots"><img src="Steam/HaulAndRun/garage.webp" alt="" loading="lazy"><img src="Steam/HaulAndRun/cargo.webp" alt="" loading="lazy"><img src="Steam/HaulAndRun/boss.webp" alt="" loading="lazy"></div>
+									</article>
 								</div>
 
-								<div class="mt-3">
-									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
-									<ul>
-										<li><strong>데이터 주도 아이템 효과:</strong> 아이템 70여 종을 효과 타입과 수치를 담은 <strong>ScriptableObject로 정의</strong>해, 코드 수정 없이 아이템을 추가하고 밸런스를 조정하며 툴팁 수치도 자동으로 반영</li>
-										<li><strong>패시브·기믹 확장성:</strong> 맵 기믹을 <strong>공통 베이스 클래스와 데미지 인터페이스</strong>로 묶어, 새 패시브나 기믹을 추가해도 기존 코드 수정 없이 모든 기믹에 적용되는 구조</li>
-										<li><strong>책임 분리:</strong> 싱글톤 없이 <strong>콜백 주입과 델리게이트</strong>로만 시스템을 연결해, 충돌 한 번이 점수·콤보·연출로 이어져도 각 시스템을 독립적으로 수정 가능</li>
-									</ul>
+								<div class="mt-3 mb-2">
+									<a href="solo-detail.html" target="_blank" rel="noopener" class="detail-link-btn">게임별 상세 보기 <i class="ion-ios-arrow-forward"></i></a>
 								</div>
 							</div>
 						</div>
@@ -966,13 +727,13 @@
 
 								<ul class="mt-4">
 									<li>3명의 플레이어가 함께 몰려오는 적을 막아내는 <strong>멀티플레이 협동 슈터</strong> 게임입니다.</li>
-									<li><strong>인게임 연출 강화</strong>와 <strong>아웃게임 메타시스템 개발</strong>을 담당했습니다.</li>
+									<li><strong>카메라 연출·전투 이펙트</strong> 등 인게임 연출과 <strong>아웃게임 메타시스템 개발</strong>을 담당했습니다.</li>
 								</ul>
 
 								<div class="mt-3">
 									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
 									<ul>
-										<li><strong>ECS 환경의 인게임 연출 강화:</strong> 결정론적 멀티플레이 엔진 <a href="https://www.photonengine.com/quantum" target="_blank" rel="noopener"><strong>Photon Quantum</strong></a>의 ECS 시뮬레이션 위에서 <strong>인게임 연출 강화</strong></li>
+										<li><strong>카메라 연출과 전투 이펙트:</strong> 결정론적 멀티플레이 엔진 <a href="https://www.photonengine.com/quantum" target="_blank" rel="noopener"><strong>Photon Quantum</strong></a>의 ECS 환경에서 <strong>카메라 연출을 구현하고 전투 이펙트를 적용</strong></li>
 										<li><strong>아웃게임 메타시스템:</strong> <strong>미니게임·배틀패스</strong> 등 인게임 외 기능을 구현하고, <strong>Firebase</strong>로 유저 데이터 연동</li>
 										<li><strong>구글 시트 기반 데이터 관리:</strong> 게임 데이터와 로컬라이제이션 텍스트를 <strong>구글 시트</strong>에서 함께 관리</li>
 									</ul>
@@ -1057,7 +818,7 @@
 								</div>
 
 								<ul class="mt-4">
-									<li>플레이어블 광고 개발로 검증된 빠른 개발 속도와 연출 역량을 바탕으로, 신규 하이브리드 퍼즐 프로젝트의 <strong>프로토타입 개발</strong>을 담당했습니다.</li>
+									<li>플레이어블 광고를 개발한 경험을 바탕으로, 신규 하이브리드 퍼즐 프로젝트의 <strong>프로토타입 개발</strong>을 담당했습니다.</li>
 									<li><strong>6주간 프로토타입 3종</strong>(Wool Loop, Bus Match, Food Loop)을 개발했습니다.</li>
 								</ul>
 
@@ -1065,8 +826,8 @@
 									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
 									<ul>
 										<li><strong>코어 루프·테마 분리 설계:</strong> 공통 퍼즐 코어 루프와 테마·세부 룰을 분리해, 테마와 룰 교체만으로 신규 프로토타입을 파생할 수 있는 <strong>확장 가능한 구조</strong> 설계</li>
-										<li><strong>모듈화를 통한 유지보수성 확보:</strong> 잦은 기획 변경에 대응하도록 기능을 모듈 단위로 분리하고 <strong>결합도를 낮춰 변경 영향 범위를 최소화</strong></li>
-										<li><strong>테마별 연출 구현:</strong> 털실·버스·음식 등 테마가 바뀔 때마다 <strong>오브젝트 특성에 맞는 전용 연출</strong>을 구현해 프로토타입 완성도 확보</li>
+										<li><strong>기능 모듈화:</strong> 잦은 기획 변경에 대응하도록 기능을 <strong>모듈 단위로 분리</strong>해, 바뀐 기능만 고치면 되도록 구성</li>
+										<li><strong>테마별 연출 구현:</strong> 털실·버스·음식 등 테마가 바뀔 때마다 <strong>오브젝트 특성에 맞는 전용 연출</strong> 구현</li>
 									</ul>
 								</div>
 								<!-- 인쇄·PDF: 영상 링크는 항목 맨 아래 -->
@@ -1162,6 +923,14 @@
 										<button class="game-nav-btn game-nav-down" id="nextGameBtn" onclick="navigateGame(1)">
 											<span class="icon-chevron-down"></span>
 										</button>
+										<button type="button" class="game-nav-btn" id="gameMuteBtn" aria-label="소리 켜기" title="소리 켜기" onclick="toggleGameMute()">
+											<!-- 글꼴 아이콘은 hover 확대 때 위치가 흔들려 고정 크기 SVG 사용 -->
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												<path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor"/>
+												<path class="sound-on" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.8 7.8 0 0 1 0 11"/>
+												<path class="sound-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+											</svg>
+										</button>
 									</div>
 
 									<!-- Game Counter -->
@@ -1192,22 +961,20 @@
 								</div>
 
 								<div class="mt-3">
-									<span class="tech-stack-title">KEY ACHIEVEMENTS</span>
+									<span class="tech-stack-title">WHAT I MADE</span>
 									<ul>
-										<li><strong>마케팅 효율 극대화:</strong> 프로젝트 초기 검증 단계에서 높은 CPI로 인해 출시가 불투명했던 프로젝트에 플레이어블 광고를 도입하여, <strong>CPI를 크게 낮추고 글로벌 런칭 결정</strong>에 핵심적인 기여</li>
-										<li><strong>유저 유입 및 전환율 개선:</strong> 라이브 서비스 중인 게임의 마케팅 파이프라인에 투입되어, <strong>일주일 만에 신규 다운로드 수를 10% 이상 상향</strong>시키는 성과 달성</li>
+										<li><strong>출시 검증 단계의 게임:</strong> 광고 지표로 출시 여부를 검증하던 게임의 <strong>플레이어블 광고 개발</strong></li>
+										<li><strong>라이브 서비스 중인 게임:</strong> 신규 유저 유입을 위한 <strong>플레이어블 광고를 개발</strong>하고, 시장 반응을 다음 광고에 반영</li>
 									</ul>
 								</div>
 								
 								<div class="mt-3">
 									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
 									<ul>
-										<li><strong>생산성 향상:</strong> 핵심 시스템 모듈화 및 커스텀 에디터 개발로 <strong>개발 기간 단축</strong></li>
-										<!-- <li><strong>구조적 설계:</strong> 상황에 맞는 디자인 패턴 적용으로 <strong>코드 모듈화 및 확장성 확보</strong></li> -->
-										<li><strong>성능 최적화:</strong> 그리드 기반 공간 분할 및 GC, 물리 연산 최적화로 <strong>저사양 웹 환경 프레임 확보</strong></li>
-										<li><strong>그래픽 최적화:</strong> AI 기반 셰이더 경량화로 <strong>WebGL 호환성 확보 및 렌더링 부하 감소</strong></li>
-										<li><strong>빌드 용량 최적화:</strong> 컬러맵 텍스처를 통한 에셋 최적화로 <strong>4MB 미만 용량 구현</strong></li>
-										<!-- <li><strong>연출/로직 모듈화 및 배포:</strong> 마케팅 성과가 높았던 연출과 로직을 모듈화하여 배포, <strong>팀 전체의 생산성 향상</strong></li> -->
+										<li><strong>핵심 시스템 모듈화:</strong> 프로젝트마다 반복 구현하던 시스템을 <strong>재사용 패키지로 분리</strong>하고 커스텀 에디터 제작</li>
+										<li><strong>성능 최적화:</strong> <strong>그리드 기반 공간 분할</strong>과 오브젝트 풀링으로 충돌 검사와 GC를 줄이고, 물리 연산은 미리 베이크한 애니메이션으로 대체</li>
+										<li><strong>그래픽 최적화:</strong> AI로 원본 게임의 셰이더를 분석해 <strong>WebGL 호환 경량 셰이더</strong>로 변환</li>
+										<li><strong>빌드 용량 최적화:</strong> 텍스처를 컬러맵으로 통합하고 불필요한 애니메이션 키프레임을 제거하는 툴을 만들어 <strong>4MB 미만 용량 구현</strong></li>
 									</ul>
 								</div>
 							</div>
@@ -1322,18 +1089,18 @@
 								</div>
 
 								<ul class="mt-4">
-									<li><strong>Unity</strong>를 활용하여 사용자의 흥미를 극대화하는 마케팅용 동영상 광고를 제작하였습니다.</li>
-									<li>다양한 게임 메커니즘을 짧은 영상으로 압축하여 높은 수준의 시각적 연출을 구현했습니다.</li>
+									<li><strong>Unity</strong>로 마케팅용 동영상 광고의 <strong>촬영용 프로젝트</strong>를 개발하였습니다.</li>
+									<li>게임 메커니즘이 짧은 영상 안에 드러나도록 장면과 카메라 연출을 구현했습니다.</li>
 								</ul>
 								<div class="mt-1 mb-2">
 									<a href="creative-detail.html" target="_blank" rel="noopener" class="detail-link-btn">프로젝트 상세 보기 <i class="ion-ios-arrow-forward"></i></a>
 								</div>
 
 								<div class="mt-3">
-									<span class="tech-stack-title">KEY ACHIEVEMENTS</span>
+									<span class="tech-stack-title">WHAT I MADE</span>
 									<ul>
-										<li><strong>제작 공수 절감:</strong> 비개발자(마케터/아티스트) 전용 연출 도구를 개발·배포하여 <strong>영상 제작 주기 단축</strong></li>
-										<li><strong>고퀄리티 비주얼 구현:</strong> URP/HDRP 파이프라인 및 포스트 프로세싱 활용으로 <strong>마케팅 퍼포먼스 극대화</strong></li>
+										<li><strong>비개발자용 연출 도구:</strong> 마케터·아티스트가 연출 파라미터를 직접 조정하는 <strong>커스텀 에디터를 개발·배포</strong></li>
+										<li><strong>광고 영상 연출:</strong> 게임별 촬영용 프로젝트에서 <strong>카메라 구도와 장면 연출</strong> 구현</li>
 									</ul>
 								</div>
 
@@ -1341,64 +1108,10 @@
 									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
 									<ul>
 										<li><strong>카메라 연출 시스템 구축:</strong> 다양한 연출 구도를 프리셋화하고 즉각적인 전환이 가능하도록 <strong>모듈 형태의 카메라 제어 시스템 설계</strong></li>
-										<li><strong>그래픽 파이프라인 고도화:</strong> 프로젝트 컨셉에 맞춰 URP/HDRP를 선택적으로 운용하며 <strong>최적의 포스트 프로세싱 환경 설정</strong></li>
+										<li><strong>그래픽 파이프라인 구성:</strong> 프로젝트 컨셉에 맞춰 <strong>URP/HDRP</strong>를 선택하고 포스트 프로세싱 환경 설정</li>
 										<li><strong>워크플로우 가속화:</strong> 연출 기능을 모듈화하여 신규 프로젝트 투입 시 <strong>즉시 촬영 가능한 프리셋 시스템 구축</strong></li>
 									</ul>
 								</div>
-							</div>
-						</div>
-
-						<!-- Truck Smasher Project -->
-						<div id="trucksmasher-section" class="resume-wrap d-flex ftco-animate">
-							<div class="icon logo"><img src="Appicon/TruckSmasher.png" alt=""></div>
-							<div class="text pl-3">
-								<span class="date">2025.02 - 2025.03</span>
-								<h2>Truck Smasher</h2>
-								<span class="project-subtitle">슈퍼센트 (Supercent) | 3인 팀 프로젝트</span>
-								
-								<div class="mb-3">
-									<span class="tech-badge">Unity</span>
-									<span class="tech-badge">C#</span>
-									<span class="tech-badge">Built-in RP</span>
-								</div>
-
-								<!-- Truck Smasher Viewer -->
-								<div class="mt-4">
-									<video id="trucksmasher-video" controls loop muted playsinline preload="none" poster="Creatives/trucksmasher-poster.webp" class="rounded shadow" style="display: block; aspect-ratio: 1080 / 1350; max-height: 704px; width: 100%; max-width: 396px; object-fit: contain; background: #000; border-radius: 12px;">
-										<source src="Creatives/trucksmasher.mp4" type="video/mp4">
-									</video>
-								</div>
-
-								<!-- 인쇄·PDF용 대표 이미지 -->
-								<div class="print-only">
-									<div class="print-shots landscape">
-										<figure><img src="Creatives/trucksmasher-poster.webp" alt="Truck Smasher" loading="lazy"><figcaption>Truck Smasher</figcaption></figure>
-									</div>
-								</div>
-
-								<ul class="mt-4">
-									<li>사내 공모전 출품을 위해 개발자, 디자이너, 기획자 3인이 구성한 팀 프로젝트입니다.</li>
-									<li>기획부터 개발, Google Play 배포까지 3주 내 전 과정을 완료했습니다.</li>
-								</ul>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">KEY ACHIEVEMENTS</span>
-									<ul>
-										<li><strong>단기 집중 개발 및 런칭:</strong> 3주 내 코어 설계부터 폴리싱, <strong>Google Play 정식 출시 전 과정 완수</strong></li>
-										<li><strong>높은 콘텐츠 구현 밀도:</strong> 짧은 기간 내 스테이지, 보스전, 플레이어 스탯 시스템 등 <strong>핵심 루프 전반 구현</strong></li>
-									</ul>
-								</div>
-
-								<div class="mt-3">
-									<span class="tech-stack-title">TECHNICAL CHALLENGES</span>
-									<ul>
-										<li><strong>최적화된 커스텀 핸들링:</strong> 휠 콜라이더를 배제한 스크립트 기반 이동 로직으로 <strong>연산 부하 최소화 및 조작감 확보</strong></li>
-										<li><strong>효율적인 데이터 설계:</strong> 스테이지 및 보스 구성의 효율을 높이는 모듈화된 데이터 구조로 <strong>개발 속도 극대화</strong></li>
-										<li><strong>동적 카메라 및 스케일링:</strong> 성장에 따른 카메라 뷰 및 물리 범위를 유기적으로 보간하여 <strong>일관된 플레이 경험 제공</strong></li>
-									</ul>
-								</div>
-								<!-- 인쇄·PDF: 영상 링크는 항목 맨 아래 -->
-								<p class="print-only print-link">▶ 영상 보기: <a href="https://mightychipmunk.github.io/web-porfolio/#trucksmasher-section">mightychipmunk.github.io/web-porfolio/#trucksmasher-section</a></p>
 							</div>
 						</div>
 					</div>
@@ -1420,6 +1133,28 @@
 		const totalGames = document.querySelectorAll('.game-slide').length;
 		const loadedGames = new Set();
 		
+		// 소리: 처음에는 음소거, 버튼으로 켜고 끔 (게임을 바꿔도 유지).
+		// 빌드에 들어 있는 Luna 음소거 이벤트를 보내며, 게임 초기화 전에 보낸 것은 Luna가 모아 두었다가 적용함
+		let isGameMuted = true;
+		function applyGameMute(iframe) {
+			try {
+				const win = iframe.contentWindow;
+				win.dispatchEvent(new win.Event(isGameMuted ? 'luna:unsafe:mute' : 'luna:unsafe:unmute'));
+			} catch (e) {
+				// 파일을 직접 연 경우(file://)에는 브라우저가 iframe 접근을 막음
+			}
+		}
+
+		function toggleGameMute() {
+			isGameMuted = !isGameMuted;
+			const button = document.getElementById('gameMuteBtn');
+			const label = isGameMuted ? '소리 켜기' : '음소거';
+			button.setAttribute('aria-label', label);
+			button.title = label;
+			button.classList.toggle('is-on', !isGameMuted);
+			document.querySelectorAll('.game-slide iframe').forEach(applyGameMute);
+		}
+
 		// Load a game iframe
 		function loadGame(index, forceReload = false) {
 			const slides = document.querySelectorAll('.game-slide');
@@ -1456,6 +1191,8 @@
 		
 			iframe.style.border = 'none';
 			
+			iframe.addEventListener('load', () => applyGameMute(iframe));
+
 			// Add iframe
 			gameFrame.appendChild(iframe);
 			loadedGames.add(index);
@@ -1849,18 +1586,6 @@
 			updateProjectsNav();
 		})();
 
-		// Truck Smasher 영상: 페이지 로드 시 바로 받지 않고, 화면에 보일 때만 재생 (벗어나면 일시정지)
-		(function() {
-			const video = document.getElementById('trucksmasher-video');
-			if (!video || !('IntersectionObserver' in window)) return;
-			new IntersectionObserver(function(entries) {
-				entries.forEach(function(entry) {
-					if (entry.isIntersecting) video.play().catch(function() {});
-					else video.pause();
-				});
-			}, { threshold: 0.25 }).observe(video);
-		})();
-
 		// 스크린샷 갤러리마다 별도의 팝업 슬라이드로 묶음 (프로젝트끼리 섞이지 않도록)
 		$('.screenshot-gallery').each(function() {
 			$(this).magnificPopup({
@@ -1876,74 +1601,6 @@
 			});
 		});
 
-		// 스팀 스토어식 미디어 뷰어: 썸네일/화살표/방향키/스와이프로 트레일러와 스크린샷 전환
-		document.querySelectorAll('.steam-media').forEach(function(viewer) {
-			const video = viewer.querySelector('.steam-media-video');
-			const image = viewer.querySelector('.steam-media-image');
-			const strip = viewer.querySelector('.steam-media-strip');
-			const thumbs = Array.from(viewer.querySelectorAll('.steam-media-thumb'));
-			let current = 0;
-
-			// 트레일러 중앙 재생 버튼: 정지 상태에서만 표시
-			const playBtn = document.createElement('button');
-			playBtn.type = 'button';
-			playBtn.className = 'steam-media-play';
-			playBtn.setAttribute('aria-label', '트레일러 재생');
-			playBtn.innerHTML = '<span class="ion-ios-play"></span>';
-			video.after(playBtn);
-			playBtn.addEventListener('click', () => video.play());
-			video.addEventListener('play', () => { playBtn.hidden = true; });
-			video.addEventListener('pause', () => { playBtn.hidden = video.hidden; });
-
-			function show(index) {
-				current = (index + thumbs.length) % thumbs.length;
-				const thumb = thumbs[current];
-				const isVideo = thumb.dataset.type === 'video';
-
-				thumbs.forEach(t => t.classList.toggle('active', t === thumb));
-				viewer.classList.toggle('is-video', isVideo);
-				video.hidden = !isVideo;
-				image.hidden = isVideo;
-				playBtn.hidden = !isVideo || !video.paused;
-				if (isVideo) {
-					image.removeAttribute('src');
-				} else {
-					video.pause();
-					image.src = thumb.dataset.src;
-					image.alt = thumb.querySelector('img').alt;
-				}
-
-				// 페이지는 그대로 두고 썸네일 줄만 가로로 스크롤
-				const left = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
-				strip.scrollTo({ left: Math.max(0, left) });
-			}
-
-			thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
-			viewer.querySelector('.steam-media-nav.prev').addEventListener('click', () => show(current - 1));
-			viewer.querySelector('.steam-media-nav.next').addEventListener('click', () => show(current + 1));
-
-			viewer.addEventListener('keydown', function(e) {
-				if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
-				else if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
-			});
-
-			// 스크린샷은 클릭 시 원본 크기로 확대
-			image.addEventListener('click', function() {
-				$.magnificPopup.open({ items: { src: image.src }, type: 'image', closeOnContentClick: true });
-			});
-
-			// 모바일 좌우 스와이프 (스크린샷 화면에서만, 동영상 컨트롤 조작과 겹치지 않도록)
-			let touchX = null;
-			image.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-			image.addEventListener('touchend', function(e) {
-				if (touchX === null) return;
-				const dx = e.changedTouches[0].clientX - touchX;
-				if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
-				touchX = null;
-			});
-
-			show(0);
-		});
 	</script>
 
 	<script>
@@ -1952,7 +1609,6 @@
 			const bgVideos = [
 				{ src: 'Creatives/hero/lumberchopper.mp4', duration: 6000, blur: true },
 				{ src: 'Creatives/hero/xphero.mp4', duration: 6000, blur: true },
-				{ src: 'Creatives/hero/trucksmasher.mp4', duration: 8000, blur: true },
 				{ src: 'Creatives/hero/pindemonium.mp4', duration: 6000, blur: false },
 				{ src: 'Creatives/hero/vendingmachine.mp4', duration: 6000, blur: false }
 			];

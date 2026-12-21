@@ -1,7 +1,7 @@
 /*
  * 인쇄 / PDF 전용 스타일 (index.html 에서 media="print" 로 로드)
  * - 메뉴·목차·히어로 영상·뷰어 컨트롤은 숨기고, 영상과 플레이어블은 대표 이미지 + 웹 링크로 대체
- * - 1쪽: 표지 + About + 학력 + 경력 / 2쪽부터: 프로젝트 하나당 한 페이지 (하이브리드 퍼즐과 Truck Smasher는 한 페이지에 위아래로)
+ * - 1쪽: 표지 + About + 학력 + 경력 / 2쪽부터: 프로젝트 하나당 한 페이지 (펭샷과 하이브리드 퍼즐은 한 페이지에 위아래로)
  * PDF 생성: node tools/export-pdf.mjs
  */
 
@@ -36,9 +36,8 @@ body {
 .mouse,
 .heading-section h1.big,
 .game-shorts-container,
-.steam-media-main,
-.steam-media-thumb .ion-ios-play,
-#trucksmasher-video,
+.solo-media video,
+.solo-links,
 #contact-section,
 .ftco-footer {
 	display: none !important;
@@ -233,7 +232,7 @@ a {
 }
 
 /* 프로젝트마다 새 페이지 (첫 프로젝트는 "Projects" 제목과 같은 페이지).
-   하이브리드 퍼즐과 Truck Smasher는 한 페이지에 위아래로 (둘 다 들어가도록 이미지를 옆으로 배치) */
+   펭샷과 하이브리드 퍼즐은 한 페이지에 위아래로 (둘 다 들어가도록 퍼즐 이미지를 옆으로 배치) */
 #page-3 {
 	display: flex;
 	flex-direction: column;
@@ -243,44 +242,38 @@ a {
 	break-before: page;
 }
 
-#puzzle-section .print-only,
-#trucksmasher-section .print-only {
+#puzzle-section .print-only {
 	float: right;
 	width: auto;
 	margin: 0 0 2mm 5mm;
 }
 
-#puzzle-section .print-shots,
-#trucksmasher-section .print-shots {
+#puzzle-section .print-shots {
 	margin-top: 0;
 	grid-template-columns: repeat(3, 24mm);
 	gap: 2mm 3mm;
 }
 
-#trucksmasher-section .print-shots.landscape {
-	grid-template-columns: 34mm;
-}
-
-#puzzle-section .print-link,
-#trucksmasher-section .print-link {
+#puzzle-section .print-link {
 	float: none;
 	clear: both;
 	margin: 2mm 0 0 !important;
 }
 
-#page-3 > #vending-section,
-#page-3 > #trucksmasher-section {
+#page-3 > #solo-section,
+#page-3 > #puzzle-section {
 	break-before: auto;
 }
 
-#vending-section { order: 1; }
-#pipeline-section { order: 2; }
-#pindemonium-section { order: 3; }
-#pengshot-section { order: 4; }
-#puzzle-section { order: 5; }
-#trucksmasher-section { order: 6; }
-#playables-section { order: 7; }
-#creatives-section { order: 8; }
+#puzzle-section {
+	break-inside: avoid;
+}
+
+#solo-section { order: 1; }
+#pengshot-section { order: 2; }
+#puzzle-section { order: 3; }
+#playables-section { order: 4; }
+#creatives-section { order: 5; }
 
 .resume-wrap {
 	margin-bottom: 6mm !important;
@@ -293,9 +286,8 @@ a {
 }
 
 .resume-wrap li,
-.pipeline-flow,
 .print-shots figure,
-.steam-media-thumb,
+.solo-card,
 .screenshot-gallery a {
 	break-inside: avoid;
 }
@@ -308,28 +300,41 @@ a {
 	margin-top: 4mm !important;
 }
 
-/* 스팀 미디어: 썸네일 줄을 3열 이미지 그리드로 (6장까지) */
-.steam-media {
+/* 1인 개발 게임: 카드마다 대표 이미지 + 소개, 아래에 스크린샷 3장 */
+.solo-list {
 	max-width: none !important;
+	margin-top: 3mm !important;
 }
 
-.steam-media-strip {
+.solo-card {
+	grid-template-columns: 43mm 1fr !important;
+	gap: 2mm 5mm !important;
+	margin-bottom: 3mm !important;
+	padding: 2.5mm 3mm !important;
+}
+
+.solo-media img,
+.solo-shots img {
+	display: block !important;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.solo-shots {
 	display: grid !important;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 3mm;
-	overflow: visible !important;
-	margin: 0 !important;
-	padding: 0 !important;
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(3, 40mm);
+	gap: 2.5mm;
 }
 
-.steam-media-thumb:nth-child(n + 7) {
-	display: none !important;
+.solo-info h3 {
+	font-size: 12pt !important;
 }
 
-.steam-media-thumb {
-	opacity: 1 !important;
-	border: none !important;
-	border-radius: 4px !important;
+.solo-info p {
+	font-size: 9.5pt !important;
 }
 
 /* 세로 이미지는 모두 같은 칸 크기(폭 32mm)로 */
@@ -352,10 +357,6 @@ a {
 	margin: 4mm 0 0;
 }
 
-.print-shots.landscape {
-	grid-template-columns: 34mm;
-}
-
 .print-shots figure {
 	margin: 0;
 }
@@ -366,10 +367,6 @@ a {
 	aspect-ratio: 9 / 16;
 	object-fit: cover;
 	border-radius: 4px;
-}
-
-.print-shots.landscape img {
-	aspect-ratio: 4 / 5;
 }
 
 .print-shots figcaption {
@@ -435,18 +432,4 @@ a {
 	box-shadow: none !important;
 	font-size: 10pt !important;
 	color: #3e64ff !important;
-}
-
-/* 파이프라인 도식: 인쇄 폭(약 690px)에서도 가로 배치 유지 */
-.pipeline-flow {
-	flex-direction: row !important;
-	max-width: none !important;
-}
-
-.pipeline-arrow {
-	padding: 0 4px !important;
-}
-
-.pipeline-arrow i {
-	transform: none !important;
 }
