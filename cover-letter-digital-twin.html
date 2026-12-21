@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	<title>김지훈 자기소개서 - 유니티 클라이언트 개발자 (디지털 트윈)</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="유니티 클라이언트 개발자 김지훈의 자기소개서 (디지털 트윈 직무 지원용)">
+	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<!--
+		자기소개서 - 디지털 트윈 직무 지원용 (A4). cover-letter.html과 같은 디자인이며, 자기소개는 resume-digital-twin.html의 소개글과 같음.
+		경력·프로젝트 내용은 이력서·경력기술서에서 다루며, 연락처는 이메일·전화만, 외부 링크는 넣지 않음.
+		PDF 생성: node tools/export-pdf.mjs --page=cover-letter-digital-twin.html
+	-->
+	<style>
+		:root {
+			--accent: #3e64ff;
+			--text: #191919;
+			--muted: #666;
+			--line: #e3e6ef;
+		}
+
+		@page {
+			size: A4;
+			margin: 13mm 15mm 15mm;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			background: #eef0f4;
+		}
+
+		body {
+			margin: 0;
+			color: var(--text);
+			font-family: 'Poppins', 'IBM Plex Sans KR', Arial, sans-serif;
+			font-size: 11pt;
+			line-height: 1.85;
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+		}
+
+		/* 화면에서는 A4 용지처럼 보이게 */
+		.sheet {
+			max-width: 210mm;
+			margin: 24px auto;
+			padding: 14mm 15mm 16mm;
+			background: #fff;
+			box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+		}
+
+		/* 머리말: 사진 + 이름 + 연락처 */
+		.doc-head {
+			display: flex;
+			gap: 7mm;
+			align-items: center;
+			padding-bottom: 5mm;
+			border-bottom: 2px solid var(--accent);
+		}
+
+		/* 사진: images/resume-photo.jpg (이력서와 같은 3:4 사진) */
+		.doc-head img {
+			flex: 0 0 35mm;
+			width: 35mm;
+			height: 46.7mm;
+			object-fit: cover;
+			border-radius: 4px;
+		}
+
+		.doc-head .doc-title {
+			margin: 0 0 1.5mm;
+			font-size: 11pt;
+			font-weight: 700;
+			letter-spacing: 2px;
+			color: var(--accent);
+		}
+
+		.doc-head h1 {
+			margin: 0;
+			font-size: 26pt;
+			font-weight: 800;
+			line-height: 1.2;
+		}
+
+		.doc-head h1 .role {
+			margin-left: 3mm;
+			font-size: 14pt;
+			font-weight: 600;
+			color: var(--accent);
+		}
+
+		.doc-head .contact {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1mm 6mm;
+			margin: 2.5mm 0 0;
+			font-size: 10.5pt;
+			color: var(--muted);
+		}
+
+		/* 섹션 */
+		section {
+			margin-top: 8mm;
+		}
+
+		section > h2 {
+			margin: 0 0 4mm;
+			padding-bottom: 2mm;
+			font-size: 14pt;
+			font-weight: 700;
+			color: var(--accent);
+			border-bottom: 1px solid var(--line);
+			break-after: avoid;
+		}
+
+		section p {
+			margin: 0 0 4mm;
+			text-align: justify;
+		}
+
+		@media print {
+			html {
+				background: #fff;
+			}
+
+			.sheet {
+				max-width: none;
+				margin: 0;
+				padding: 0;
+				box-shadow: none;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.sheet {
+				margin: 0;
+				padding: 20px 16px;
+			}
+
+			.doc-head {
+				flex-direction: column;
+				align-items: flex-start;
+			}
+
+			section p {
+				text-align: left;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<main class="sheet">
+		<header class="doc-head">
+			<img src="images/resume-photo.jpg" alt="김지훈 프로필 사진">
+			<div>
+				<p class="doc-title">자기소개서</p>
+				<h1>김지훈<span class="role">유니티 클라이언트 개발자</span></h1>
+				<p class="contact"><span>이메일 21qqq4@gmail.com</span><span>전화 010-6302-9812</span></p>
+			</div>
+		</header>
+
+		<section>
+			<h2>자기소개</h2>
+			<p>지난 약 3년간 게임 업계에서 마케팅 분야의 개발을 담당하며, 유저가 직접 만지고 반응하는 플레이어블 광고와 짧은 시간 안에 핵심을 전달하는 영상 광고를 만들어 왔습니다. 처음 보는 사람도 몇 초 안에 이해해야 하는 환경에서 '이 화면을 마주한 사람은 무엇을 먼저 보게 될까'를 고민했고, 무엇을 강조하고 무엇을 덜어낼지, 어떤 시점에서 보여줄지까지 하나하나 세심하게 설계했습니다.</p>
+			<p>이 과정에서 좋은 결과물은 기술 그 자체가 아니라, 그 기술이 사람에게 어떻게 닿는지에서 결정된다는 것을 배웠습니다. 디지털 트윈도 마찬가지라고 생각합니다. 현실을 정확하게 옮기는 것만큼, 화면을 보는 사람이 상황을 쉽게 이해하고 판단할 수 있도록 전달하는 것이 중요합니다. 마케터·아티스트가 직접 연출을 다룰 수 있는 도구를 만들며 비개발 직군과 협업해 온 경험은, 현장의 다양한 사용자를 이해하고 그들이 편하게 쓸 수 있는 화면을 만드는 데 힘이 될 것이라 믿습니다.</p>
+			<p>디지털 트윈은 저에게 새로운 분야인 만큼, 현장의 언어와 도메인 지식부터 차근차근 배우겠습니다. 단순히 구현하는 개발자를 넘어, 현실의 정보가 사용자에게 의미 있는 경험으로 전달되도록 데이터와 화면을 잇는 역할을 하고 싶습니다. 계속해서 배우고 고민하며 성장하는 개발자가 되겠습니다.</p>
+		</section>
+	</main>
+</body>
+
+</html>
