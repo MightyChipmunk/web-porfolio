@@ -472,7 +472,7 @@
 	</nav>
 	<section class="hero-wrap js-fullheight" id="home-section">
 		<div class="bg-video-wrapper">
-			<video id="bg-video-1" class="bg-video active" autoplay muted loop playsinline poster="images/hero-poster.jpg"></video>
+			<video id="bg-video-1" class="bg-video no-blur active" autoplay muted loop playsinline poster="images/hero-poster.jpg"></video>
 			<video id="bg-video-2" class="bg-video" autoplay muted loop playsinline></video>
 		</div>
 		<div class="container">
@@ -1607,9 +1607,10 @@
 		(function() {
 			// 히어로 배경 전용 저용량(540p, 무음) 버전. 원본 영상은 Creative Ads 뷰어에서 사용
 			const bgVideos = [
-				{ src: 'Creatives/hero/lumberchopper.mp4', duration: 6000, blur: true },
+				{ src: 'Creatives/hero/haulandrun.mp4', duration: 6000, blur: false },
 				{ src: 'Creatives/hero/xphero.mp4', duration: 6000, blur: true },
 				{ src: 'Creatives/hero/pindemonium.mp4', duration: 6000, blur: false },
+				{ src: 'Creatives/hero/lumberchopper.mp4', duration: 6000, blur: true },
 				{ src: 'Creatives/hero/vendingmachine.mp4', duration: 6000, blur: false }
 			];
 
