@@ -300,7 +300,7 @@ a {
 	margin-top: 4mm !important;
 }
 
-/* 1인 개발 게임: 카드마다 대표 이미지 + 소개, 아래에 스크린샷 3장 */
+/* 1인 개발 게임: 카드마다 대표 이미지 + 소개 */
 .solo-list {
 	max-width: none !important;
 	margin-top: 3mm !important;
@@ -322,11 +322,9 @@ a {
 	border-radius: 4px;
 }
 
+/* AI 작업 방식 설명이 들어가 카드 세 장이 한 쪽에 들어가도록 스크린샷 줄은 인쇄하지 않음 (대표 이미지는 유지) */
 .solo-shots {
-	display: grid !important;
-	grid-column: 1 / -1;
-	grid-template-columns: repeat(3, 40mm);
-	gap: 2.5mm;
+	display: none !important;
 }
 
 .solo-info h3 {

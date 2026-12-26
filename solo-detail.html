@@ -3,11 +3,11 @@
 
 <head>
 	<meta charset="utf-8">
-	<title>1인 개발 게임 상세 - 김지훈 포트폴리오</title>
+	<title>AI 활용 1인 개발 상세 - 김지훈 포트폴리오</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<meta name="description" content="1인 개발 게임 상세 - PINDEMONIUM, TaskBar VendingMachine, HAUL AND RUN. 유니티 클라이언트 개발자 김지훈 포트폴리오.">
+	<meta name="description" content="AI 활용 1인 개발 상세 - PINDEMONIUM, TaskBar VendingMachine, HAUL AND RUN. 유니티 클라이언트 개발자 김지훈 포트폴리오.">
 	<meta property="og:type" content="article">
-	<meta property="og:title" content="1인 개발 게임 상세 - 김지훈 포트폴리오">
+	<meta property="og:title" content="AI 활용 1인 개발 상세 - 김지훈 포트폴리오">
 	<meta property="og:description" content="Steam 출시 2종 · 개발 중 1종">
 	<meta property="og:url" content="https://mightychipmunk.github.io/web-porfolio/solo-detail.html">
 	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -151,6 +151,72 @@
 			font-weight: 700;
 			letter-spacing: 1px;
 			color: #1a1a2e;
+		}
+
+		/* 1인 개발 파이프라인 다이어그램 (모바일에서는 세로로 쌓임) */
+		.pipeline-flow {
+			display: flex;
+			align-items: stretch;
+			max-width: 760px;
+		}
+		.pipeline-step {
+			flex: 1;
+			padding: 14px 16px;
+			border: 1px solid #dfe5ff;
+			border-radius: 12px;
+			background: #f6f8ff;
+		}
+		.pipeline-step .step-head {
+			font-size: 16px;
+			font-weight: 700;
+			color: #191919;
+		}
+		.pipeline-step .step-no {
+			display: inline-block;
+			width: 24px;
+			height: 24px;
+			margin-right: 6px;
+			border-radius: 50%;
+			background: #3e64ff;
+			color: #fff;
+			font-size: 13px;
+			line-height: 24px;
+			text-align: center;
+		}
+		.pipeline-step .step-tool {
+			margin-top: 6px;
+			color: #3e64ff;
+			font-size: 14px;
+			font-weight: 700;
+		}
+		.game-block .pipeline-step .step-items {
+			margin: 8px 0 0;
+			padding-left: 0;
+			list-style: none;
+		}
+		.game-block .pipeline-step .step-items li {
+			margin-bottom: 2px;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+		.pipeline-arrow {
+			display: flex;
+			align-items: center;
+			padding: 0 8px;
+			color: #3e64ff;
+			font-size: 22px;
+		}
+		@media (max-width: 767.98px) {
+			.pipeline-flow {
+				flex-direction: column;
+			}
+			.pipeline-arrow {
+				justify-content: center;
+				padding: 2px 0;
+			}
+			.pipeline-arrow i {
+				transform: rotate(90deg);
+			}
 		}
 
 		/* 스팀 스토어식 미디어 뷰어: 큰 화면 + 좌우 스크롤 썸네일 */
@@ -314,7 +380,7 @@
 			<a href="index.html#solo-section" class="back-btn mb-4">
 				<i class="ion-ios-arrow-back"></i> 포트폴리오로 돌아가기
 			</a>
-			<h1 class="mt-3">1인 개발 게임</h1>
+			<h1 class="mt-3">AI 활용 1인 개발</h1>
 			<p class="subtitle">Steam 출시 2종 &middot; 개발 중 1종 &middot; 2026.08 - 현재</p>
 		</div>
 	</section>
@@ -322,6 +388,56 @@
 	<!-- Content -->
 	<section class="detail-content">
 		<div class="container">
+
+			<section id="pipeline" class="game-block">
+				<div class="game-head">
+					<img src="images/logos/steam.svg" alt="" class="round">
+					<div>
+						<h2>1인 개발 파이프라인 구축</h2>
+						<p>PINDEMONIUM 개발 이후 구축 &middot; 이후 모든 게임에 적용</p>
+					</div>
+				</div>
+
+				<div class="pipeline-flow mt-3" role="img" aria-label="개발(공통 모듈 서브모듈), 에셋 제작(AI와 MCP), 출시(Claude 스킬)로 이어지는 1인 개발 파이프라인">
+					<div class="pipeline-step">
+						<div class="step-head"><b class="step-no">1</b> 개발</div>
+						<div class="step-tool">공통 모듈 (git 서브모듈)</div>
+						<ul class="step-items">
+							<li>UI · 오디오 · 로컬라이제이션</li>
+							<li>세이브 · Steam 연동</li>
+							<li>빌드 · 녹화 도구</li>
+						</ul>
+					</div>
+					<div class="pipeline-arrow" aria-hidden="true"><i class="ion-ios-arrow-forward"></i></div>
+					<div class="pipeline-step">
+						<div class="step-head"><b class="step-no">2</b> 에셋 제작</div>
+						<div class="step-tool">AI · MCP</div>
+						<ul class="step-items">
+							<li>이미지 MCP: 스프라이트 · 키아트</li>
+							<li>ElevenLabs: BGM · 효과음</li>
+							<li>Blender MCP: 3D 에셋</li>
+						</ul>
+					</div>
+					<div class="pipeline-arrow" aria-hidden="true"><i class="ion-ios-arrow-forward"></i></div>
+					<div class="pipeline-step">
+						<div class="step-head"><b class="step-no">3</b> 출시</div>
+						<div class="step-tool">Claude 스킬</div>
+						<ul class="step-items">
+							<li>스토어 이미지</li>
+							<li>빌드 업로드</li>
+							<li>트레일러 촬영</li>
+						</ul>
+					</div>
+				</div>
+
+				<ul class="mt-4">
+					<li><strong>결과:</strong> 개발 기간 <strong>7주 → 4주</strong> (첫 게임 → 다음 게임)</li>
+					<li><strong>공통 모듈:</strong> 첫 게임의 공통 코드와 Claude Code 코딩 규칙을 <strong>git 서브모듈</strong>로 분리해 재사용</li>
+					<li><strong>이미지:</strong> <strong>GPT Image</strong>·<strong>Google 이미지(Nano Banana)</strong> API를 구독하고 <strong>MCP를 직접 구현</strong></li>
+					<li><strong>3D 모델링:</strong> 시안 비교, PBR 텍스처, Unity 임포트까지 처리하는 <strong>Blender MCP 스킬</strong>을 직접 제작</li>
+					<li><strong>에셋 묶음 제작:</strong> 서브에이전트가 에셋을 하나씩 맡아 동시에 만들고, 메인 에이전트가 렌더를 검토해 수정 요청</li>
+				</ul>
+			</section>
 
 			<article id="pindemonium" class="game-block">
 				<div class="game-head">
@@ -357,7 +473,6 @@
 
 				<ul class="mt-4">
 					<li>공이 모두 떨어지기 전에 스테이지별 목표 점수를 달성하고, 스테이지 사이 상점에서 패시브와 업그레이드를 모아 빌드를 완성하는 <strong>로그라이크 핀볼 덱빌더</strong>입니다. <strong>발라트로</strong>를 레퍼런스로 삼아, 로그라이크 덱빌딩 구조를 핀볼에 접목했습니다.</li>
-					<li>기획부터 개발, 아트 리소스 정리, Steam 스토어 등록까지 <strong>1인으로 진행</strong>했으며, Steam 사용자 평가는 <strong>긍정적</strong>입니다. (2026.12 기준)</li>
 				</ul>
 
 				<h3>GAME FEATURES</h3>
@@ -402,7 +517,6 @@
 
 				<ul class="mt-4">
 					<li>윈도우 <strong>작업 표시줄 위에 상주하는 도트 자판기</strong>를 운영하는 방치형 게임으로, 작업이나 웹서핑을 하는 동안에도 손님이 찾아와 음료를 사 갑니다.</li>
-					<li>기획부터 개발, Steam 스토어 등록까지 <strong>1인으로 진행</strong>했으며, Steam 사용자 평가는 <strong>긍정적</strong>입니다. (2026.12 기준)</li>
 				</ul>
 
 				<h3>GAME FEATURES</h3>
@@ -448,7 +562,6 @@
 
 				<ul class="mt-4">
 					<li>무장 트럭을 개조해 황무지로 출격하고, 짐칸에 전리품을 싣고 탈출 지점까지 살아 돌아오는 <strong>3D 차량 전투 익스트랙션</strong> 게임입니다.</li>
-					<li>기획부터 개발, AI를 활용한 3D 에셋 제작, Steam 등록까지 <strong>1인으로 진행</strong>하고 있습니다.</li>
 				</ul>
 
 				<h3>GAME FEATURES</h3>
